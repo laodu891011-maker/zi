@@ -1,0 +1,36 @@
+                                    P{idx + 1}
+                                  </span>
+                                  <span className="text-[10px] font-medium text-zinc-200">
+                                    点 {idx + 1} ({nodeRole})
+                                  </span>
+                                  <span className="text-[9px] font-mono text-zinc-500">
+                                    ({Math.round(node.p.x)},{" "}
+                                    {Math.round(node.p.y)})
+                                  </span>
+                                </div>
+                                <div className="flex items-center gap-1">
+                                  <span className="text-[11px] font-mono font-bold text-sky-400">
+                                    {ratio.toFixed(2)}
+                                  </span>
+                                  <span className="text-[9px] text-zinc-500">
+                                    x
+                                  </span>
+                                </div>
+                              </div>
+
+                              <input
+                                type="range"
+                                min="0.1"
+                                max="2.0"
+                                step="0.01"
+                                value={ratio}
+                                onClick={(e) => e.stopPropagation()}
+                                onChange={(e) =>
+                                  handleUpdateNodeWidthRatio(
+                                    idx,
+                                    parseFloat(e.target.value),
+                                  )
+                                }
+                                className="w-full h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-sky-500 mb-2"
+                              />
+

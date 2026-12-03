@@ -1,0 +1,45 @@
+630:  const [selectedPathId, setSelectedPathId] = useState<string | null>(null);
+1126:    if (selectedNodeId && selectedPathId) {
+1130:            if (p.id === selectedPathId) {
+1143:  }, [selectedNodeId, selectedPathId, setPaths]);
+1146:    if (selectedPathId) {
+1147:      setPaths((prev) => prev.filter((p) => p.id !== selectedPathId));
+1152:  }, [selectedPathId, setPaths]);
+1365:        if (mappedSelectedNodes.length > 0 && selectedPathId === p.id && !mappedSelectedNodes.some(sn => sn.nodeId === selectedNodeId)) {
+1372:  }, [selectedNodes, selectedPathId, selectedNodeId]);
+1388:        } else if (toolMode === "SELECT" && selectedPathId) {
+1402:        setPaths(prev => prev.filter(p => p.id !== selectedPathId || p.nodes.length > 1));
+1407:        if (toolMode === "PEN" && selectedPathId) {
+1408:          setPaths(prev => prev.filter(p => p.id !== selectedPathId || p.nodes.length > 1));
+1449:      } else if ((e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "ArrowRight") && selectedPathId) {
+1476:               if (p.id !== selectedPathId) return p;
+1494:              if (p.id !== selectedPathId) return p;
+1513:    selectedPathId,
+1549:    if (!selectedPathId) return;
+1552:    let targetPathId = selectedPathId;
+1553:    let actualOriginalPath = paths.find((p) => p.id === selectedPathId);
+1623:      const activePath = paths.find((p) => p.id === selectedPathId);
+1641:      let targetPathId = selectedPathId;
+2250:    if (selectedPathId && selectedNodeId) {
+2252:        const p = prev.find((path) => path.id === selectedPathId);
+2289:    if (selectedPathId) {
+2292:          if (p.id === selectedPathId && !p.closed && p.nodes.length >= 2) {
+2299:  }, [selectedPathId, setPaths]);
+2363:  const activePathStats = paths.find((p) => p.id === selectedPathId);
+2415:    if (!selectedPathId || !activePathBBox) return;
+2423:      if (p.id !== selectedPathId) return p;
+2492:    if (selectedPathId) {
+2495:          if (p.id === selectedPathId) {
+2747:            {suggestions.length > 0 && selectedPathId && (
+2867:                      selectedPathId === path.id
+2917:                if (p.id !== selectedPathId && toolMode !== "ERASER") return null;
+3015:              {toolMode === "TRANSFORM" && activePathBBox && selectedPathId && (
+3200:                disabled={!selectedPathId}
+3227:                disabled={!selectedPathId || activePathStats?.closed !== false}
+3274:                  if (toolMode === "PEN" && selectedPathId) {
+3275:                    setPaths(prev => prev.filter(p => p.id !== selectedPathId || p.nodes.length > 1));
+3338:                  {activeLayerId === layer.id && selectedPathId && paths.find(p => p.id === selectedPathId)?.layerId !== layer.id && (
+3342:                           setPaths(prev => prev.map(p => p.id === selectedPathId ? { ...p, layerId: layer.id } : p));
+3355:            className={`pt-4 border-t border-zinc-800 transition-opacity ${!selectedPathId ? "opacity-40 pointer-events-none" : ""}`}
+3359:              {!selectedPathId && (
+3364:              {selectedPathId && (

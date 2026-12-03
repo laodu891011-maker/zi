@@ -1,0 +1,8 @@
+{
+  "name": "Remix ChocoBei 字体基因拼装工厂 V3.6",
+  "description": "B端工业级字体设计控制面板 UI",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
